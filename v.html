@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Separei pra você! — Tênis&amp;Cia</title>
+<meta name="theme-color" content="#0c0c0c">
+<meta name="description" content="Toque para ver os produtos que separamos, com fotos, números e preços.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tênis&amp;Cia Premium">
+<meta property="og:title" content="Separei pra você! 🎁 Tênis&amp;Cia">
+<meta property="og:description" content="Toque para ver os produtos que separamos, com fotos, números e preços.">
+<meta property="og:image" content="https://lh3.googleusercontent.com/d/1VDmvf7dbMgtkvUmJl4SvQqoxsgy-FuyR=w1200">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://lh3.googleusercontent.com/d/1VDmvf7dbMgtkvUmJl4SvQqoxsgy-FuyR=w1200">
+<style>body{margin:0;background:#0c0c0c;color:#d1aa66;font-family:system-ui,sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;text-align:center}a{color:#e8cc94}</style>
+</head>
+<body>
+<p id="m">Carregando…</p>
+<script>
+var API = 'https://script.google.com/macros/s/AKfycbxTosBd6fNKe-6rmc89J5D1hmS3YKJyWM_-HDavsmsty5SxL6-moLN0fa4cS3_YncJQ/exec';
+var pg = /painel/.test(location.pathname + location.search) ? 'painel' : 'catalogo';
+function go(n) {
+  fetch(API, { method: 'POST', credentials: 'omit', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify({ fn: 'pagina', args: [pg] }) })
+  .then(function (r) { return r.json(); })
+  .then(function (j) { if (!j.ok) throw 0; document.open(); document.write(j.r); document.close(); })
+  .catch(function () { if (n < 2) return go(n + 1); document.getElementById('m').innerHTML = 'Não foi possível carregar agora.<br><a href="">Tentar de novo</a>'; });
+}
+go(0);
+</script>
+</body>
+</html>
